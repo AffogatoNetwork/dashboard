@@ -14,6 +14,7 @@ import '../src/assets/css/scrollbar.css';
 import '../src/styles/app.scss';
 
 import DynamicHeader from './components/DynamicHeader/DynamicHeader';
+import BotDefense from './components/common/BotDefense';
 
 // ⚡ Bolt Performance Optimization:
 // Initialize ApolloClient outside the component tree to prevent re-initialization
@@ -31,17 +32,19 @@ const App = () => {
   return (
     <>
       <DynamicHeader />
-      <AuthProvider>
-        <contractsContext.Provider value={contracts}>
-          <CookiesProvider>
-            <BrowserRouter>
-              <ApolloProvider client={apolloClient}>
-                <Home />
-              </ApolloProvider>
-            </BrowserRouter>
-          </CookiesProvider>
-        </contractsContext.Provider>
-      </AuthProvider>
+      <BotDefense>
+        <AuthProvider>
+          <contractsContext.Provider value={contracts}>
+            <CookiesProvider>
+              <BrowserRouter>
+                <ApolloProvider client={apolloClient}>
+                  <Home />
+                </ApolloProvider>
+              </BrowserRouter>
+            </CookiesProvider>
+          </contractsContext.Provider>
+        </AuthProvider>
+      </BotDefense>
     </>
   );
 };

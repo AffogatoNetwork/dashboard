@@ -23,6 +23,7 @@ import {
 } from 'firebase/storage';
 import { CompanyType, FarmerType, FarmType } from '../components/common/types';
 import { getAuth } from 'firebase/auth';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import { CooperativeImage } from '../utils/constants';
 
 // TODO: Replace the following with your app's Firebase project configuration
@@ -37,6 +38,23 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
+// Firebase App Check: Protects Firestore and Storage against unauthorized scraping bots and AI agents
+if (typeof window !== 'undefined' && process.env.REACT_APP_RECAPTCHA_SITE_KEY) {
+  try {
+    if (process.env.NODE_ENV === 'development') {
+      // @ts-ignore
+      self.FIREBASE_APPCHECK_DEBUG_TOKEN = process.env.REACT_APP_APPCHECK_DEBUG_TOKEN || true;
+    }
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(process.env.REACT_APP_RECAPTCHA_SITE_KEY),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch (err) {
+    console.warn('[Firebase App Check] Initialization failed or not configured:', err);
+  }
+}
+
 const db = getFirestore(app);
 const storage = getStorage();
 
