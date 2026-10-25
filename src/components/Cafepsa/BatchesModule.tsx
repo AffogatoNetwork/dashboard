@@ -75,76 +75,84 @@ export const BatchesModule = () => {
       }
 
       let companyName = '';
-      const url = window.location.host.toString();
-      if (url.match('commovel') !== null) {
+      const rawHost = window.location.host || localStorage.getItem('host') || '';
+      const url = rawHost.toString().toLowerCase();
+      if (url.includes('commovel')) {
         companyName = 'COMMOVEL';
-      }
-      if (url.match('copracnil') !== null) {
+      } else if (url.includes('copracnil')) {
         companyName = 'COPRACNIL';
-      }
-      if (url.match('comsa') !== null) {
+      } else if (url.includes('comsa')) {
         companyName = 'COMSA';
-      }
-      if (url.match('proexo') !== null) {
+      } else if (url.includes('proexo')) {
+        companyName = 'PROEXO';
+      } else if (url.includes('cafepsa')) {
+        companyName = 'CAFEPSA';
+      } else {
         companyName = 'PROEXO';
       }
-      if (url.match('cafepsa') !== null) {
-        companyName = 'CAFEPSA';
-      }
-      if (url.match('localhost') !== null) {
-        companyName = 'COPRACNIL';
-      } else {
-        companyName = 'CAFEPSA';
-      }
 
-      const result = await getAllBatches(companyName);
-      for (let i = 0; i < result.length; i += 1) {
-        const farmerData = result[i].data();
-        const {
-          Name = '',
-          parentId,
-          ipfsHash,
-          dryMill = {},
-          wetMill = {},
-          Profile = {},
-          Roasting = {},
-          Farmer = [],
-        } = farmerData;
+      try {
+        const result = await getAllBatches(companyName);
+        for (let i = 0; i < result.length; i += 1) {
+          const farmerData = result[i].data();
+          const {
+            Name = '',
+            parentId,
+            ipfsHash,
+            dryMill = {},
+            wetMill = {},
+            Profile = {},
+            Roasting = {},
+            Farmer = [],
+          } = farmerData;
 
-        const qrCode = window.location.origin.concat('/newbatch/').concat(ipfsHash);
-        const blockChainUrl = (Farmer && Farmer.length > 0)
-          ? `${window.location.origin}/farmer/${Farmer[0]}`
-          : `${window.location.origin}/newbatch/${ipfsHash}`;
-        setBlockchainUrl(blockChainUrl);
-        farmerList.push({
-          qrCode,
-          Name,
-          parentId,
-          ipfsHash,
-          dryMill,
-          wetMill,
-          Profile,
-          Roasting,
-          Farmer,
-          farmerNames: [],
+          const batchId = ipfsHash || result[i].id;
+          const qrCode = window.location.origin.concat('/newbatch/').concat(batchId);
+          const farmersArr = Array.isArray(Farmer) ? Farmer : Farmer ? [Farmer] : [];
+          const blockChainUrl = (farmersArr && farmersArr.length > 0)
+            ? `${window.location.origin}/farmer/${farmersArr[0]}`
+            : `${window.location.origin}/newbatch/${batchId}`;
+          if (i === 0) {
+            setBlockchainUrl(blockChainUrl);
+          }
+          farmerList.push({
+            qrCode,
+            Name,
+            parentId: parentId || companyName,
+            ipfsHash: batchId,
+            dryMill: dryMill || {},
+            wetMill: wetMill || {},
+            Profile: Profile || {},
+            Roasting: Roasting || {},
+            Farmer: farmersArr,
+            farmerNames: [],
+          });
+        }
+
+        // Resolve all unique farmer addresses to names
+        const allAddresses = Array.from(new Set(farmerList.flatMap((b) => b.Farmer).filter(Boolean)));
+        const nameMap: Record<string, string> = {};
+        await Promise.all(
+          allAddresses.map(async (addr) => {
+            try {
+              const f = await getFarmer(addr);
+              nameMap[addr] = f?.fullname || addr;
+            } catch (err) {
+              nameMap[addr] = addr;
+            }
+          })
+        );
+        farmerList.forEach((b) => {
+          b.farmerNames = b.Farmer.map((addr) => ({ address: addr, name: nameMap[addr] || addr }));
         });
+
+        setFarmers(farmerList);
+        setFarmersCount(farmerList.length);
+      } catch (error) {
+        console.error('Error loading batches:', error);
+      } finally {
+        setLoading(false);
       }
-
-      // Resolve all unique farmer addresses to names
-      const allAddresses = Array.from(new Set(farmerList.flatMap((b) => b.Farmer)));
-      const nameMap: Record<string, string> = {};
-      await Promise.all(
-        allAddresses.map(async (addr) => {
-          const f = await getFarmer(addr);
-          nameMap[addr] = f?.fullname || addr;
-        })
-      );
-      farmerList.forEach((b) => {
-        b.farmerNames = b.Farmer.map((addr) => ({ address: addr, name: nameMap[addr] || addr }));
-      });
-
-      setFarmers(farmerList);
-      setFarmersCount(farmerList.length);
     };
 
     load();
@@ -193,7 +201,7 @@ export const BatchesModule = () => {
       },
       {
         accessorFn: (farmers: any) =>
-          `${farmers.ipfsHash.substring(0, 6)} , ${farmers.Name}  ${farmers.parentId}  `, //accessorFn used to join multiple data into a single cell
+          `${farmers.ipfsHash ? farmers.ipfsHash.substring(0, 6) : ''} , ${farmers.Name || ''}  ${farmers.parentId || ''}  `, //accessorFn used to join multiple data into a single cell
         id: 'name', //id is still required when using accessorFn instead of accessorKey
         header: t('batch-id'),
         size: 25,
@@ -202,11 +210,11 @@ export const BatchesModule = () => {
         },
       },
       {
-        accessorFn: (farmers: any) => `${farmers.dryMill.average_height}`, //accessorFn used to join multiple data into a single cell
+        accessorFn: (farmers: any) => `${farmers.dryMill?.average_height ?? ''}`, //accessorFn used to join multiple data into a single cell
         header: t('tables.height-lot'),
         size: 15,
         Cell(props) {
-          if (props.renderedCellValue === 'undefined') {
+          if (props.renderedCellValue === 'undefined' || !props.renderedCellValue) {
             return <div className="text-left">{'Aprox 1200'}</div>;
           }
           return (
@@ -222,18 +230,18 @@ export const BatchesModule = () => {
         size: 15,
       },
       {
-        accessorFn: (farmers: any) => `${farmers.dryMill.note}`, //accessorFn used to join multiple data into a single cell
+        accessorFn: (farmers: any) => `${farmers.dryMill?.note ?? ''}`, //accessorFn used to join multiple data into a single cell
         header: t('tables.tasting-note'),
         size: 15,
         Cell(props) {
-          if (props.renderedCellValue === '0') {
+          if (props.renderedCellValue === '0' || props.renderedCellValue === 'undefined' || !props.renderedCellValue) {
             return <div className="text-left">{'Mayor 80'}</div>;
           }
           return <div className="text-left">{props.renderedCellValue}</div>;
         },
       },
       {
-        accessorFn: (farmers: any) => `${farmers.dryMill.cupping_url}`, //accessorFn used to join multiple data into a single cell
+        accessorFn: (farmers: any) => `${farmers.dryMill?.cupping_url ?? ''}`, //accessorFn used to join multiple data into a single cell
         header: t('cupping_url'),
         size: 15,
         Cell: ({ renderedCellValue }) => (

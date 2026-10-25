@@ -528,7 +528,7 @@ export const updateFarmerCertifications = async (
 ) => {
   const user = UserData();
   const certStr = certifications.join(', ');
-  
+
   const lowerCerts = certifications.map((c) => c.toLowerCase());
   const isUsda = lowerCerts.some((c) => c.includes('usda') || c.includes('orgánico') || c.includes('organico')) ? 1 : 0;
   const isFairtrade = lowerCerts.some((c) => c.includes('fair') || c.includes('comercio justo')) ? 1 : 0;
@@ -1097,13 +1097,15 @@ export const getBatch = async (ipfsHash: string) => {
 };
 
 export const getAllBatches = async (company: string) => {
-  const q = query(collection(db, 'batches'), where('parentId', '==', company));
+  const targetCompany = (company || 'PROEXO').toUpperCase();
+  const q = query(collection(db, 'batches'), where('parentId', '==', targetCompany));
   const querySnapshot = await getDocs(q);
   return querySnapshot.docs;
 };
 
 export const updateAllBatches = async (company: string) => {
-  const q = query(collection(db, 'batches'), where('parentId', '==', company));
+  const targetCompany = (company || 'PROEXO').toUpperCase();
+  const q = query(collection(db, 'batches'), where('parentId', '==', targetCompany));
   const querySnapshot = await getDocs(q);
   // Loop through the filtered documents.
   for (const docSnapshot of querySnapshot.docs) {

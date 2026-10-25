@@ -54,22 +54,18 @@ export const CoffeBatchNewList = () => {
     let cleaned2 = cleaned.replace('https://', ''); // remove space from the end of the string
 
     let companyName = '';
-    if (link.match('commovel') !== null) {
+    const linkStr = (link || '').toLowerCase();
+    if (linkStr.includes('commovel')) {
       companyName = 'COMMOVEL';
-    }
-    if (link.match('copracnil') !== null) {
+    } else if (linkStr.includes('copracnil')) {
       companyName = 'COPRACNIL';
-    }
-    if (link.match('comsa') !== null) {
+    } else if (linkStr.includes('comsa')) {
       companyName = 'COMSA';
-    }
-    if (link.match('proexo') !== null) {
+    } else if (linkStr.includes('proexo')) {
       companyName = 'PROEXO';
-    }
-    if (link.match('cafepsa') !== null) {
+    } else if (linkStr.includes('cafepsa')) {
       companyName = 'CAFEPSA';
-    }
-    if (link.match('localhost') !== null) {
+    } else {
       companyName = 'PROEXO';
     }
 
@@ -112,23 +108,19 @@ export const CoffeBatchNewList = () => {
       }
 
       let companyName = '';
-      const url = window.location.host.toString();
-      if (url.match('commovel') !== null) {
+      const rawHost = window.location.host || localStorage.getItem('host') || '';
+      const url = rawHost.toString().toLowerCase();
+      if (url.includes('commovel')) {
         companyName = 'COMMOVEL';
-      }
-      if (url.match('copracnil') !== null) {
+      } else if (url.includes('copracnil')) {
         companyName = 'COPRACNIL';
-      }
-      if (url.match('comsa') !== null) {
+      } else if (url.includes('comsa')) {
         companyName = 'COMSA';
-      }
-      if (url.match('proexo') !== null) {
+      } else if (url.includes('proexo')) {
         companyName = 'PROEXO';
-      }
-      if (url.match('cafepsa') !== null) {
+      } else if (url.includes('cafepsa')) {
         companyName = 'CAFEPSA';
-      }
-      if (url.match('localhost') !== null) {
+      } else {
         companyName = 'PROEXO';
       }
 

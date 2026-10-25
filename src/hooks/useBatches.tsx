@@ -27,23 +27,19 @@ export const useBatches = () => {
     }
 
     let companyName: string = '';
-    const url = window.location.host.toString();
-    if (url.match('commovel') !== null) {
+    const rawHost = window.location.host || localStorage.getItem('host') || '';
+    const url = rawHost.toString().toLowerCase();
+    if (url.includes('commovel')) {
       companyName = 'COMMOVEL';
-    }
-    if (url.match('copracnil') !== null) {
+    } else if (url.includes('copracnil')) {
       companyName = 'COPRACNIL';
-    }
-    if (url.match('comsa') !== null) {
+    } else if (url.includes('comsa')) {
       companyName = 'COMSA';
-    }
-    if (url.match('proexo') !== null) {
+    } else if (url.includes('proexo')) {
       companyName = 'PROEXO';
-    }
-    if (url.match('cafepsa') !== null) {
+    } else if (url.includes('cafepsa')) {
       companyName = 'CAFEPSA';
-    }
-    if (url.match('localhost') !== null) {
+    } else {
       companyName = 'PROEXO';
     }
 
