@@ -16,53 +16,57 @@ const CoffeeBatchId = () => {
   const { t } = useTranslation();
   const { batchId } = useParams();
   const [loading, setLoading] = useState(true);
-  const [coffeeBatch, setCoffeeBatch] = useState<any>([]);
-  const [farmers, setFarmers] = useState<any>([]);
+  const [coffeeBatch, setCoffeeBatch] = useState<any>(null);
+  const [farmers, setFarmers] = useState<any[]>([]);
+
   useEffect(() => {
-    const load = () => {
-      if (batchId) {
-        setTraceabilityId(batchId, { type: 'batch', batchId });
-        getBatch(batchId).then((result) => {
-          if (result?.image.includes('https://firebasestorage') === true) {
-          } else {
-            if (result?.image) {
-              let url = 'https://affogato.mypinata.cloud/ipfs/';
-              result.image = url + result.image;
-            }
-          }
+    if (!batchId) {
+      setLoading(false);
+      return undefined;
+    }
 
-          setCoffeeBatch(result);
-          if (result?.Farmer.address !== undefined) {
-            getFarmer(result?.Farmer.address).then((result) => {
-              FarmerDetails.push(result);
-              setFarmers(FarmerDetails);
-            });
-          }
-          let Farmers = result?.Farmer;
-          if (Farmers.length > 1) {
-            Farmers.forEach((element: any) => {
-              getFarmer(element).then((result) => {
-                FarmerDetails.push(result);
-                setFarmers(FarmerDetails);
-              });
-            });
-          } else {
-          }
+    let cancelled = false;
+    setTraceabilityId(batchId, { type: 'batch', batchId });
 
-          let FarmerDetails: any[] = [];
-          setLoading(false);
-        });
-        setLoading(false);
-      } else {
-        <NotFound msg={batchId + 'Not Found'} />;
+    const load = async () => {
+      const batch = await getBatch(batchId);
+      if (cancelled) return;
+
+      if (batch?.image && !batch.image.includes('https://firebasestorage')) {
+        batch.image = `https://affogato.mypinata.cloud/ipfs/${batch.image}`;
       }
+      setCoffeeBatch(batch);
+      setLoading(false);
+      if (!batch) return;
+
+      // `Farmer` is either a single { address } object or a list of addresses.
+      const addresses: string[] = Array.isArray(batch.Farmer)
+        ? batch.Farmer
+        : batch.Farmer?.address
+          ? [batch.Farmer.address]
+          : [];
+      const details = await Promise.all(addresses.map((address) => getFarmer(address)));
+      if (!cancelled) setFarmers(details.filter(Boolean));
     };
 
-    load();
+    load().catch(() => {
+      if (!cancelled) {
+        setCoffeeBatch(null);
+        setLoading(false);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [batchId]);
 
   if (loading) {
-    return <Loading label="Cargando..." className="loading-wrapper" />;
+    return <Loading label={t('loading') as string} className="loading-wrapper" />;
+  }
+
+  if (!coffeeBatch) {
+    return <NotFound msg={t('batch-not-found') as string} />;
   }
 
   return (

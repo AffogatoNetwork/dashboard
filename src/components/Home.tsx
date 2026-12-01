@@ -5,6 +5,7 @@ import '../styles/app.scss';
 import 'react-toastify/dist/ReactToastify.css';
 import Dashboard from './Dashboard';
 import Loading from './Loading';
+import AppErrorBoundary from './common/AppErrorBoundary';
 import { useAuthContext } from '../states/AuthContext';
 import RequiredAuth from '../states/RequiredAuth';
 
@@ -77,132 +78,134 @@ const Home = () => {
   return (
     <div className="">
       <ToastContainer limit={4} />
-      <Suspense fallback={<Loading label="" className="loading-wrapper" />}>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route
-            path="/list"
-            element={
-              <RequiredAuth>
+      <AppErrorBoundary>
+        <Suspense fallback={<Loading label="" className="loading-wrapper" />}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route
+              path="/list"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <CoffeBatchNewList />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <AdminModule />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/create"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <Create />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/farmers"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <NewList />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/farmers-module"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <FarmersModules />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/farms-module"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <FarmsModule />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/batches-module"
+              element={
                 <Dashboard>
-                  <CoffeBatchNewList />
+                  <BatchesModule />
                 </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <RequiredAuth>
+              }
+            />
+            <Route
+              path="/certification-module"
+              element={
                 <Dashboard>
-                  <AdminModule />
+                  <CertificationsModule />
                 </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/create"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <Create />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/farmers"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <NewList />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/farmers-module"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <FarmersModules />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/farms-module"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <FarmsModule />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/batches-module"
-            element={
-              <Dashboard>
-                <BatchesModule />
-              </Dashboard>
-            }
-          />
-          <Route
-            path="/certification-module"
-            element={
-              <Dashboard>
-                <CertificationsModule />
-              </Dashboard>
-            }
-          />
+              }
+            />
 
-          <Route
-            path="/farms"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <FarmsNewList />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/cupping"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <Cupping />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
-          <Route
-            path="/certification"
-            element={
-              <RequiredAuth>
-                <Dashboard>
-                  <Certification />
-                </Dashboard>
-              </RequiredAuth>
-            }
-          />
+            <Route
+              path="/farms"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <FarmsNewList />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/cupping"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <Cupping />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
+            <Route
+              path="/certification"
+              element={
+                <RequiredAuth>
+                  <Dashboard>
+                    <Certification />
+                  </Dashboard>
+                </RequiredAuth>
+              }
+            />
 
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/batch/:batchId" element={<CoffeeBatchId />} />
-          <Route path="/newbatch/:batchId" element={<NewBatchId />} />
-          <Route path="/coffeebatches" element={<PublicList />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/batch/:batchId" element={<CoffeeBatchId />} />
+            <Route path="/newbatch/:batchId" element={<NewBatchId />} />
+            <Route path="/coffeebatches" element={<PublicList />} />
 
-          <Route
-            path="/farmer/:newfarmerId"
-            element={<FarmerProfileModule />}
-          />
-          <Route path="/company/:companyId" element={<Company />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsOfService />} />
-        </Routes>
-      </Suspense>
+            <Route
+              path="/farmer/:newfarmerId"
+              element={<FarmerProfileModule />}
+            />
+            <Route path="/company/:companyId" element={<Company />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
+          </Routes>
+        </Suspense>
+      </AppErrorBoundary>
     </div>
   );
 };
