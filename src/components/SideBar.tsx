@@ -9,6 +9,7 @@ import {
   AiOutlineMenuUnfold,
 } from 'react-icons/ai';
 import routes from '../config/routes';
+import { APP_COMMIT, APP_VERSION } from '../config/version';
 import { authData, UserData } from '../db/firebase';
 import { useAuthContext } from '../states/AuthContext';
 import { getCurrentCoopName } from '../utils/utils';
@@ -92,7 +93,7 @@ const NavButton = ({
     title={label}
     aria-current={active ? 'page' : undefined}
     className={[
-      'flex h-12 w-full items-center gap-4 rounded-lg px-4 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2',
+      'flex min-h-12 w-full items-center gap-4 rounded-lg px-4 py-2 text-left text-sm font-medium leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2',
       TONES[tone],
       active ? 'border-l-4 border-amber-900 bg-amber-50 text-amber-900' : '',
       collapsed ? 'md:justify-center md:border-l-0 md:px-0' : '',
@@ -101,7 +102,7 @@ const NavButton = ({
     <span className="flex w-6 flex-shrink-0 items-center justify-center">
       <Icon />
     </span>
-    <span className={`truncate ${collapsed ? 'md:sr-only' : ''}`}>{label}</span>
+    <span className={`line-clamp-2 ${collapsed ? 'md:sr-only' : ''}`}>{label}</span>
   </button>
 );
 
@@ -217,14 +218,14 @@ export default function SideBar() {
           aria-label={(isCollapsed ? t('expand-sidebar') : t('collapse-sidebar')) as string}
           aria-expanded={!isCollapsed}
           aria-controls="app-sidebar"
-          className="absolute -right-3 top-6 z-10 hidden rounded-full border border-gray-200 bg-white p-1 text-gray-500 transition-all hover:text-amber-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 md:block"
+          className={`absolute -right-3 ${isCollapsed ? 'top-14' : 'top-6'} z-10 hidden rounded-full border border-gray-200 bg-white p-1 text-gray-500 transition-all hover:text-amber-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 md:block`}
         >
           {isCollapsed ? <AiOutlineMenuUnfold size={20} /> : <AiOutlineMenuFold size={20} />}
         </button>
 
         <div className="flex justify-center p-4">
-          <div className="h-14 w-14 flex-shrink-0">
-            <CoopLogo className="inline-block" />
+          <div className={`h-14 w-14 flex-shrink-0 ${isCollapsed ? 'md:h-10 md:w-10' : ''}`}>
+            <CoopLogo className="h-full w-full object-contain" />
           </div>
         </div>
 
@@ -285,6 +286,12 @@ export default function SideBar() {
               tone="muted"
             />
           )}
+          <p
+            className="mt-3 text-center text-[11px] tabular-nums text-gray-400"
+            title={APP_COMMIT ? `${t('version')} ${APP_VERSION} (${APP_COMMIT})` : undefined}
+          >
+            v{APP_VERSION}
+          </p>
         </div>
       </aside>
 
