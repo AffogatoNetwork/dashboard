@@ -46,7 +46,7 @@ import {
   bulkUpdateFarmersCertifications,
   canEdit,
 } from '../../db/firebase';
-import { notifyUser, errorNotification } from '../../utils/utils';
+import { notifyUser, errorNotification, getCurrentCoopName } from '../../utils/utils';
 import { LinkIcon } from '../icons/link';
 
 // Fallback high-resolution logos for well-known standards
@@ -182,15 +182,7 @@ export const CertificationsModule = () => {
   const [togglingKeys, setTogglingKeys] = useState<Record<string, boolean>>({});
 
   // Detect company from host
-  const detectCompany = useCallback(() => {
-    const url = window.location.host.toString().toLowerCase();
-    if (url.includes('commovel')) return 'COMMOVEL';
-    if (url.includes('copracnil')) return 'COPRACNIL';
-    if (url.includes('comsa')) return 'COMSA';
-    if (url.includes('proexo')) return 'PROEXO';
-    if (url.includes('cafepsa')) return 'CAFEPSA';
-    return 'PROEXO';
-  }, []);
+  const detectCompany = useCallback(() => getCurrentCoopName(), []);
 
   // Check Admin permission
   const checkAdminStatus = useCallback(async (comp: string) => {

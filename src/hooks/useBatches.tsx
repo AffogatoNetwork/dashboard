@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAllBatches } from '../db/firebase';
+import { getCurrentCoopName } from '../utils/utils';
 
 type BatchType = {
   Name: string;
@@ -26,22 +27,7 @@ export const useBatches = () => {
       setLoading(false);
     }
 
-    let companyName: string = '';
-    const rawHost = window.location.host || localStorage.getItem('host') || '';
-    const url = rawHost.toString().toLowerCase();
-    if (url.includes('commovel')) {
-      companyName = 'COMMOVEL';
-    } else if (url.includes('copracnil')) {
-      companyName = 'COPRACNIL';
-    } else if (url.includes('comsa')) {
-      companyName = 'COMSA';
-    } else if (url.includes('proexo')) {
-      companyName = 'PROEXO';
-    } else if (url.includes('cafepsa')) {
-      companyName = 'CAFEPSA';
-    } else {
-      companyName = 'PROEXO';
-    }
+    const companyName = getCurrentCoopName();
 
     const result: any = await getAllBatches(companyName);
 

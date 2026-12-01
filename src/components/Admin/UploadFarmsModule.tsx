@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ExcelRenderer } from 'react-excel-renderer';
 import { useDropzone } from 'react-dropzone';
 import { FaSearchPlus, FaTimes, FaDownload } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import { saveFarms } from '../../db/firebase';
-import { getCompanyName, getCompanyAddressesByHost } from '../../utils/utils';
+import { getCurrentCoopName } from '../../utils/utils';
 import { FarmType } from '../common/types';
 import Loading from '../Loading';
 
@@ -85,13 +85,8 @@ export const UploadFarmsModule = () => {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
-  const [companyName, setCompanyName] = useState('PROEXO');
   const [dropKey, setDropKey] = useState(0);
-
-  useEffect(() => {
-    const address = getCompanyAddressesByHost(window.location.host)[0];
-    setCompanyName(getCompanyName(address));
-  }, []);
+  const companyName = getCurrentCoopName();
 
   const handleFile = useCallback((file: File) => {
     setDone(false);

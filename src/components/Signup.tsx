@@ -22,7 +22,7 @@ import {
   RegionList,
   RegionType,
 } from '../utils/constants';
-import { getCoopByHost } from '../utils/utils';
+import { getCurrentCoop } from '../utils/utils';
 
 const Signup = () => {
   const { t } = useTranslation();
@@ -91,14 +91,7 @@ const Signup = () => {
   };
 
   const setCooperative = () => {
-    const host = window.location.host;
-    if (host.includes('localhost')) {
-      setCurrentCoop(CooperativeList[1]); // COMMOVEL for local dev
-      return;
-    }
-    const matched = getCoopByHost(host);
-    if (matched) setCurrentCoop(matched);
-    // null → leave at CooperativeList[0] (placeholder); form validation handles it
+    setCurrentCoop(getCurrentCoop());
   };
 
   useEffect(() => {

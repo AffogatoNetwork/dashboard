@@ -69,7 +69,6 @@ export const List = () => {
   const [minNoteError, setMinNoteError] = useState('');
   const [maxNoteError, setMaxNoteError] = useState('');
   const [ownerAddress, setOwnerAddress] = useState<string | null>(null);
-  const [currentCompany, setCurrentCompany] = useState('');
 
   // setMulticallAddress(10, '0xb5b692a88bdfc81ca69dcb1d924f59f0413a602a');
 
@@ -112,24 +111,7 @@ export const List = () => {
     const user = localStorage.getItem('address');
     if (user !== '') {
       setOwnerAddress(user);
-    } else {
-      let companyName = 'proexo';
     }
-
-    const getCurrentCompany = () => {
-      const hostname = window.location.hostname;
-      if (hostname.includes('proexo')) {
-        setCurrentCompany('0xfa474D1E6d83C6bA0591117981D56dbF08C774AF');
-      } else if (hostname.includes('copracnil')) {
-        setCurrentCompany('0xd109a56c1c3fa6a31e3cb2e09188ec2401e2e405');
-      } else if (hostname.includes('commovel')) {
-        setCurrentCompany('0x7e02efc22e3351a020cd3bfa1fca540afb2c6f8c');
-      } else if (hostname.includes('comsa')) {
-        setCurrentCompany('0xcefe349b2c94910ca16be79598bc15eaee7c5e81');
-      } else {
-        setCurrentCompany('0xcefe349b2c94910ca16be79598bc15eaee7c5e81');
-      }
-    };
 
     const batchList = coffeeBatchList;
     const url = ipfsUrl.concat(ipfsHash);

@@ -2,16 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from "react-i18next";
 import { getCertifications, saveCertificationData, uploadCertificationImage } from '../../db/firebase';
 import Loading from "../Loading";
-
-const getCompany = () => {
-  const host = window.location.host;
-  if (host.match('commovel')) return 'COMMOVEL';
-  if (host.match('copracnil')) return 'COPRACNIL';
-  if (host.match('comsa')) return 'COMSA';
-  if (host.match('proexo')) return 'PROEXO';
-  if (host.match('cafepsa')) return 'CAFEPSA';
-  return 'PROEXO';
-};
+import { getCurrentCoopName } from "../../utils/utils";
 
 export const CreateCertificationModule = () => {
   const { t } = useTranslation();
@@ -24,7 +15,7 @@ export const CreateCertificationModule = () => {
   const [createdCertName, setCreatedCertName] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const company = getCompany();
+  const company = getCurrentCoopName();
 
   const loadCerts = async () => {
     const data = await getCertifications(company);

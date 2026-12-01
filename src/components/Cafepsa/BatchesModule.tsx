@@ -11,6 +11,7 @@ import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import { MRT_Localization_EN } from 'material-react-table/locales/en';
 import { MRT_Localization_DE } from 'material-react-table/locales/de';
 import { MRT_Localization_FR } from 'material-react-table/locales/fr';
+import { getCurrentCoopName } from '../../utils/utils';
 
 export const BatchesModule = () => {
   const saveSvgAsPng = require('save-svg-as-png');
@@ -74,22 +75,7 @@ export const BatchesModule = () => {
       } else {
       }
 
-      let companyName = '';
-      const rawHost = window.location.host || localStorage.getItem('host') || '';
-      const url = rawHost.toString().toLowerCase();
-      if (url.includes('commovel')) {
-        companyName = 'COMMOVEL';
-      } else if (url.includes('copracnil')) {
-        companyName = 'COPRACNIL';
-      } else if (url.includes('comsa')) {
-        companyName = 'COMSA';
-      } else if (url.includes('proexo')) {
-        companyName = 'PROEXO';
-      } else if (url.includes('cafepsa')) {
-        companyName = 'CAFEPSA';
-      } else {
-        companyName = 'PROEXO';
-      }
+      const companyName = getCurrentCoopName();
 
       try {
         const result = await getAllBatches(companyName);

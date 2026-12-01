@@ -8,7 +8,7 @@ import { useAuthContext } from '../../states/AuthContext';
 import { saveBatch, saveFarms, getAllFarmers } from '../../db/firebase';
 import { apiUrl } from '../../utils/constants';
 import {
-  getCompanyName,
+  getCurrentCoopName,
   getCompanyAddressesByHost,
   errorNotification,
   notifyUser,
@@ -98,7 +98,7 @@ export const Create = () => {
 
   const saveFarmsToDB = async () => {
     const farms = new Array<FarmType>();
-    const companyName = getCompanyName(ownerAddress);
+    const companyName = getCurrentCoopName();
 
     // Build cooperativeId → eth address lookup
     const coopToAddress: Record<string, string> = {};

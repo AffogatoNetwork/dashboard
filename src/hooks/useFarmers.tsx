@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAllFarmers } from '../db/firebase';
+import { getCurrentCoopName } from '../utils/utils';
 
 type FarmerType = {
   farmerId: string;
@@ -37,26 +38,7 @@ export const useFarmers = () => {
       setLoading(false);
     }
 
-    let companyName: string = '';
-    const url = window.location.host.toString();
-    if (url.match('commovel') !== null) {
-      companyName = 'COMMOVEL';
-    }
-    if (url.match('copracnil') !== null) {
-      companyName = 'COPRACNIL';
-    }
-    if (url.match('comsa') !== null) {
-      companyName = 'COMSA';
-    }
-    if (url.match('proexo') !== null) {
-      companyName = 'PROEXO';
-    }
-    if (url.match('cafepsa') !== null) {
-      companyName = 'CAFEPSA';
-    }
-    if (url.match('localhost') !== null) {
-      companyName = 'PROEXO';
-    }
+    const companyName = getCurrentCoopName();
 
     const result: any = await getAllFarmers(companyName);
 

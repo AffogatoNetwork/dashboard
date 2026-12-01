@@ -2,6 +2,7 @@
     import React, { useState, useEffect } from 'react';
 
     import {getAllFarmers} from "../db/firebase";
+    import { getCurrentCoopName } from "../utils/utils";
 
     type FarmerType = {
         farmerId: string;
@@ -61,16 +62,7 @@
        useEffect(() => {
            const load = async () => {
                const farmerList = new Array<FarmerType>();
-               let companyName = "PROEXO";
-               const hostname = window.location.hostname;
-               if (hostname.includes("copracnil")) {
-                   companyName = "COPRACNIL";
-               } else if (hostname.includes("commovel")) {
-                   companyName = "COMMOVEL";
-               } else if (hostname.includes("comsa")) {
-                   companyName = "COMSA";
-               }
-               await getAllFarmers(companyName).then((result) => {
+               await getAllFarmers(getCurrentCoopName()).then((result) => {
                    for (let i = 0; i < result.length; i += 1) {
                        const farmerData = result[i].data();
                        const {

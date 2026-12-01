@@ -1,30 +1,17 @@
 import React, { JSX } from 'react';
 import SideBar from './SideBar';
 
+/** App shell: top bar + drawer on phones, side rail from md up. */
 function Dashboard({ children }: { children: JSX.Element }) {
   return (
-    <>
-      <div
-        className="flex "
-        style={{
-          width: '100%',
-          height: '100%',
-          minHeight: '400px',
-          position: 'fixed',
-          top: '0',
-          left: '0',
-        }}
-      >
-        <SideBar />
-        <main className="w-full relative overflow-y-scroll bg-base-100">
-          <section>
-            <div className="mx-auto w-full max-w-[2460px]">
-              <div className="inner-container  m-8 -ml-1">{children}</div>
-            </div>
-          </section>
-        </main>
-      </div>
-    </>
+    <div className="fixed inset-0 flex flex-col bg-base-100 md:flex-row">
+      <SideBar />
+      <main className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-[2460px] p-4 sm:p-6 lg:p-8">
+          {children}
+        </div>
+      </main>
+    </div>
   );
 }
 

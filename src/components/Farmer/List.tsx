@@ -7,6 +7,7 @@ import {getAllFarmers} from "../../db/firebase";
 import {useAuthContext} from "../../states/AuthContext";
 import {GenderFilterList, SEARCH_DIVIDER} from "../../utils/constants";
 import {LinkIcon} from "../icons/link";
+import { getCurrentCoopName } from "../../utils/utils";
 
 
 const openInNewTab = (url: string | URL | undefined) => {
@@ -97,37 +98,7 @@ export const List = () => {
       } else {
       }
 
-      let companyName: string;
-      const url = window.location.host.toString();
-
-      switch (url) {
-        case 'copracnil': {
-          companyName = 'COPRACNIL';
-          break;
-        }
-        case 'proexo': {
-          companyName = 'PROEXO';
-          break;
-        }
-        case 'commovel': {
-          companyName = 'COMMOVEL';
-          break;
-        }
-        case 'comsa': {
-          companyName = 'COMSA';
-          break;
-        }
-        case 'cafepsa': {
-          companyName = 'CAFEPSA';
-          break;
-        }
-        default: {
-          companyName = 'PROEXO';
-          break;
-        }
-      }
-
-      await getAllFarmers(companyName).then((result) => {
+      await getAllFarmers(getCurrentCoopName()).then((result) => {
         for (let i = 0; i < result.length; i += 1) {
           const farmerData = result[i].data();
           const {

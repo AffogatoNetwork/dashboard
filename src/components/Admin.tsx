@@ -13,6 +13,7 @@ import { EditBatchesModule } from './Admin/EditBatchesModule';
 import { FirebaseStatus } from './Admin/FirebaseStatus';
 import { EditBannerModule } from './Admin/EditBannerModule';
 import { UploadFarmsModule } from './Admin/UploadFarmsModule';
+import { getCurrentCoopName } from '../utils/utils';
 
 export const AdminModule = () => {
   const { t } = useTranslation();
@@ -22,27 +23,7 @@ export const AdminModule = () => {
   useEffect(() => {
     const load = async () => {
       const email = JSON.parse(localStorage.getItem('email') || '{}');
-      const url = window.location.host.toString();
-      let companyName = '';
-      if (url.match('commovel') !== null) {
-        companyName = 'COMMOVEL';
-      }
-      if (url.match('copracnil') !== null) {
-        companyName = 'COPRACNIL';
-      }
-      if (url.match('comsa') !== null) {
-        companyName = 'COMSA';
-      }
-      if (url.match('proexo') !== null) {
-        companyName = 'PROEXO';
-      }
-      if (url.match('cafepsa') !== null) {
-        companyName = 'CAFEPSA';
-      }
-      if (url.match('localhost') !== null) {
-        companyName = 'PROEXO';
-      }
-
+      const companyName = getCurrentCoopName();
       setCompany(companyName);
       await canEdit(email, companyName).then((result) => {
         for (let i = 0; i < result.length; i += 1) {

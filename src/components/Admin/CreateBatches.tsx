@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import Loading from '../Loading';
 import { Input } from '@mui/material';
 import FarmerSelect from '../common/FarmerSelect';
-import { CooperativeImage, CooperativeList } from '../../utils/constants';
+import { CooperativeImage } from '../../utils/constants';
 import { createBatch } from '../../db/firebase';
 import { useNavigate } from 'react-router';
-import { getCoopByHost } from '../../utils/utils';
+import { getCurrentCoop } from '../../utils/utils';
 
 export const CreateBatchesModule = () => {
   const [currentCoop, setCurrentCoop] = useState('');
@@ -232,7 +232,7 @@ export const CreateBatchesModule = () => {
 
   useEffect(() => {
     const load = async () => {
-      const coop = getCoopByHost(window.location.host) ?? CooperativeList[4];
+      const coop = getCurrentCoop();
       setCurrentCoop(coop.name);
       setCoopAddress(coop.addresses[0] ?? null);
       const img = CooperativeImage.find((c) => c.name === coop.name);

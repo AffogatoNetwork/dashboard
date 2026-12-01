@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { saveBannerImage } from '../../db/firebase';
-import { getCompanyName, getCompanyAddressesByHost } from '../../utils/utils';
+import { getCurrentCoopName } from '../../utils/utils';
 
 export const EditBannerModule = () => {
   const [selectedImage, setSelectedImage] = useState('');
@@ -9,7 +9,7 @@ export const EditBannerModule = () => {
   const [savedUrl, setSavedUrl] = useState('');
   const hiddenFileInput = useRef<HTMLInputElement>(null);
 
-  const company = getCompanyName(getCompanyAddressesByHost(window.location.host)[0]);
+  const company = getCurrentCoopName();
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {

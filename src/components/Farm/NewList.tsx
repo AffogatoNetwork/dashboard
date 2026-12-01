@@ -9,6 +9,7 @@ import { MRT_Localization_EN } from 'material-react-table/locales/en';
 import { MRT_Localization_DE } from 'material-react-table/locales/de';
 import { MRT_Localization_FR } from 'material-react-table/locales/fr';
 import NewMap from '../common/NewMap';
+import { getCurrentCoopName } from '../../utils/utils';
 
 export const FarmsNewList = () => {
   const saveSvgAsPng = require('save-svg-as-png');
@@ -77,27 +78,7 @@ export const FarmsNewList = () => {
       } else {
       }
 
-      let companyName = '';
-      const url = window.location.host.toString();
-      if (url.match('commovel') !== null) {
-        companyName = 'COMMOVEL';
-      }
-      if (url.match('copracnil') !== null) {
-        companyName = 'COPRACNIL';
-      }
-      if (url.match('comsa') !== null) {
-        companyName = 'COMSA';
-      }
-      if (url.match('proexo') !== null) {
-        companyName = 'PROEXO';
-      }
-      if (url.match('cafepsa') !== null) {
-        companyName = 'CAFEPSA';
-      }
-
-      if (url.match('localhost') !== null) {
-        companyName = 'PROEXO';
-      }
+      const companyName = getCurrentCoopName();
 
       const farmerDocs = await getAllFarmers(companyName);
       const farmerNameMap: Record<string, string> = {};

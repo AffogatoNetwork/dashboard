@@ -55,40 +55,33 @@ export const isValidEmail = (email: string) => {
   return pattern.test(email);
 };
 
-export const getCompanyName = (address: string): string => {
-  let name = "PROEXO";
-  for (let i = 0; i < CooperativeList.length; i += 1) {
-    if (CooperativeList[i].addresses?.includes(address.toLowerCase())) {
-      name = CooperativeList[i].name;
-    }
-  }
-  return name;
+/** Cooperative used when the host doesn't name one (local dev, preview URLs). */
+export const DEFAULT_COOP_NAME = "PROEXO";
+
+const defaultCoop = CooperativeList.find(
+  (coop) => coop.name === DEFAULT_COOP_NAME,
+) as CooperativeType;
+
+const findCoopByAddress = (address: string): CooperativeType | undefined => {
+  const target = (address || "").toLowerCase();
+  return CooperativeList.find((coop) =>
+    coop.addresses.some((a) => a.toLowerCase() === target),
+  );
 };
 
-export const getCompanyAddresses = (address: string): Array<string> => {
-  let addresses = new Array<string>();
-  for (let i = 0; i < CooperativeList.length; i += 1) {
-    if (CooperativeList[i].addresses?.includes(address.toLowerCase())) {
-      addresses = CooperativeList[i].addresses;
-    }
-  }
-  if (addresses.length === 0) {
-    addresses = CooperativeList[4].addresses;
-  }
-  return addresses;
-};
+export const getCompanyName = (address: string): string =>
+  findCoopByAddress(address)?.name ?? DEFAULT_COOP_NAME;
 
-export const getCompanyAddressesByHost = (location: string) => {
-  let { addresses } = CooperativeList[4];
-  for (let i = 0; i < CooperativeList.length; i += 1) {
-    const name = CooperativeList[i].name.toLowerCase();
-    if (location.toLowerCase().match(name) !== null) {
-      addresses = CooperativeList[i].addresses;
-    }
-  }
-  return addresses;
-};
+export const getCompanyAddresses = (address: string): Array<string> =>
+  (findCoopByAddress(address) ?? defaultCoop).addresses;
 
+const isLocalHost = (host: string): boolean =>
+  /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+
+/**
+ * Cooperative named in the host; plain localhost counts as PROEXO.
+ * Returns null for other hosts (branding then uses the Affogato default).
+ */
 export const getCoopByHost = (host: string): CooperativeType | null => {
   const lowerHost = host.toLowerCase();
   for (let i = 1; i < CooperativeList.length; i += 1) {
@@ -96,5 +89,14 @@ export const getCoopByHost = (host: string): CooperativeType | null => {
       return CooperativeList[i];
     }
   }
-  return null;
+  return isLocalHost(lowerHost) ? defaultCoop : null;
 };
+
+export const getCompanyAddressesByHost = (host: string): Array<string> =>
+  (getCoopByHost(host) ?? defaultCoop).addresses;
+
+/** Cooperative whose data this site shows; falls back to PROEXO. */
+export const getCurrentCoop = (): CooperativeType =>
+  getCoopByHost(window.location.host) ?? defaultCoop;
+
+export const getCurrentCoopName = (): string => getCurrentCoop().name;

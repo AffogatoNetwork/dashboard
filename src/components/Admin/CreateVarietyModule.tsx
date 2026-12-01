@@ -3,7 +3,7 @@ import FormInput from '../common/FormInput';
 import { useTranslation } from "react-i18next";
 import { getVarieties, saveVarietyData } from '../../db/firebase';
 import Loading from "../Loading";
-import { getCoopByHost } from '../../utils/utils';
+import { getCurrentCoopName } from '../../utils/utils';
 
 export const CreateVarietyModule = () => {
     const [variety, setVariety] = useState<any>([]);
@@ -23,7 +23,7 @@ export const CreateVarietyModule = () => {
     useEffect(() => {
 
         const load = async () => {
-            const currentCoop = getCoopByHost(window.location.host)?.name ?? 'PROEXO';
+            const currentCoop = getCurrentCoopName();
             setCurrentCoop(currentCoop);
             getVarieties().then((data: any) => {
                 for (let i = 0; i < data.length; i++) {

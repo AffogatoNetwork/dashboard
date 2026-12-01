@@ -14,6 +14,7 @@ import { MRT_Localization_DE } from 'material-react-table/locales/de';
 import { MRT_Localization_FR } from 'material-react-table/locales/fr';
 import { FarmerData } from '../FarmerData';
 import Company from '../Company';
+import { getCurrentCoopName } from '../../utils/utils';
 
 export const CoffeBatchNewList = () => {
   const saveSvgAsPng = require('save-svg-as-png');
@@ -53,23 +54,7 @@ export const CoffeBatchNewList = () => {
     let cleaned = result.replace('http://', ''); // remove space from the end of the string
     let cleaned2 = cleaned.replace('https://', ''); // remove space from the end of the string
 
-    let companyName = '';
-    const linkStr = (link || '').toLowerCase();
-    if (linkStr.includes('commovel')) {
-      companyName = 'COMMOVEL';
-    } else if (linkStr.includes('copracnil')) {
-      companyName = 'COPRACNIL';
-    } else if (linkStr.includes('comsa')) {
-      companyName = 'COMSA';
-    } else if (linkStr.includes('proexo')) {
-      companyName = 'PROEXO';
-    } else if (linkStr.includes('cafepsa')) {
-      companyName = 'CAFEPSA';
-    } else {
-      companyName = 'PROEXO';
-    }
-
-    if (companyName === 'PROEXO') {
+    if (getCurrentCoopName() === 'PROEXO') {
       window.open(
         'https://firebasestorage.googleapis.com/v0/b/affogato-fde9c.appspot.com/o/' +
         cleaned2.trim() +
@@ -107,22 +92,7 @@ export const CoffeBatchNewList = () => {
       } else {
       }
 
-      let companyName = '';
-      const rawHost = window.location.host || localStorage.getItem('host') || '';
-      const url = rawHost.toString().toLowerCase();
-      if (url.includes('commovel')) {
-        companyName = 'COMMOVEL';
-      } else if (url.includes('copracnil')) {
-        companyName = 'COPRACNIL';
-      } else if (url.includes('comsa')) {
-        companyName = 'COMSA';
-      } else if (url.includes('proexo')) {
-        companyName = 'PROEXO';
-      } else if (url.includes('cafepsa')) {
-        companyName = 'CAFEPSA';
-      } else {
-        companyName = 'PROEXO';
-      }
+      const companyName = getCurrentCoopName();
 
       await getAllBatches(companyName).then((result) => {
         for (let i = 0; i < result.length; i += 1) {

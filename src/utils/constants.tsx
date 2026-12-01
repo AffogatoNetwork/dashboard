@@ -48,7 +48,7 @@ export const CooperativeImage = [
   },
 ];
 
-export const CooperativeList = [
+export const CooperativeList: Array<CooperativeType> = [
   { key: '0', name: 'Elija la cooperativa', email: '', addresses: [] },
   {
     key: '1',
@@ -95,7 +95,7 @@ export const CooperativeList = [
     key: '5',
     name: 'CAFEPSA',
     email: 'comsa.coffeechain@gmail.com',
-    addresses: ['0x0ef705a35701F6e7ddAcd596546D46740CEA122A'],
+    addresses: ['0x0ef705a35701f6e7ddacd596546d46740cea122a'],
   },
 ];
 

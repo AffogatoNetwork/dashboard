@@ -3,7 +3,7 @@ import Form from "react-bootstrap/Form";
 
 import User from "../../assets/user.png";
 import { getAllFarmers, updateFarmerImage } from '../../db/firebase';
-import { getCoopByHost } from '../../utils/utils';
+import { getCurrentCoopName } from '../../utils/utils';
 
 
 export const EditProfilePhotoModule = () => {
@@ -18,7 +18,7 @@ export const EditProfilePhotoModule = () => {
     useEffect(() => {
 
         const load = async () => {
-            const currentCoop = getCoopByHost(window.location.host)?.name ?? 'PROEXO';
+            const currentCoop = getCurrentCoopName();
             setCurrentCoop(currentCoop);
             getAllFarmers(currentCoop).then((result) => {
                 for (let i = 0; i < result.length; i += 1) {

@@ -6,7 +6,7 @@ import { CoffeeBatchType } from '../common/types';
 import { ipfsUrl } from '../../utils/constants';
 import { getFarmer } from '../../db/firebase';
 import NewMap from '../common/NewMap';
-import { getCoopByHost } from '../../utils/utils';
+import { getCurrentCoopName } from '../../utils/utils';
 const NFTImage = '../../assets/affogato.png';
 
 const CoffeeCard = () => {
@@ -21,13 +21,9 @@ const CoffeeCard = () => {
   const [NFT, setNFT] = useState('');
   useEffect(() => {
     const determineNFT = () => {
-      const coop = getCoopByHost(window.location.host);
-      if (coop) {
-        // Convert 'COMMOVEL' → 'Commovel' to match JSX conditional strings
-        setNFT(coop.name.charAt(0) + coop.name.slice(1).toLowerCase());
-      } else {
-        setNFT('Comsa');
-      }
+      // Convert 'COMMOVEL' → 'Commovel' to match JSX conditional strings
+      const name = getCurrentCoopName();
+      setNFT(name.charAt(0) + name.slice(1).toLowerCase());
     };
     const load = () => {
       if (ipfsHash) {

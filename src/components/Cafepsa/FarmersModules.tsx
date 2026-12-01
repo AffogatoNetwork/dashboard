@@ -12,6 +12,7 @@ import { MRT_Localization_ES } from 'material-react-table/locales/es';
 import { MRT_Localization_EN } from 'material-react-table/locales/en';
 import { MRT_Localization_DE } from 'material-react-table/locales/de';
 import { MRT_Localization_FR } from 'material-react-table/locales/fr';
+import { getCurrentCoopName } from '../../utils/utils';
 
 export const FarmersModules = () => {
   const saveSvgAsPng = require('save-svg-as-png');
@@ -82,26 +83,7 @@ export const FarmersModules = () => {
         const myObject = JSON.parse(dataUser);
         // Ahora puedes trabajar con 'myObject' como un objeto válido
       }
-      let companyName = '';
-      const url = window.location.host.toString();
-      if (url.match('commovel') !== null) {
-        companyName = 'COMMOVEL';
-      }
-      if (url.match('copracnil') !== null) {
-        companyName = 'COPRACNIL';
-      }
-      if (url.match('comsa') !== null) {
-        companyName = 'COMSA';
-      }
-      if (url.match('proexo') !== null) {
-        companyName = 'PROEXO';
-      }
-      if (url.match('cafepsa') !== null) {
-        companyName = 'CAFEPSA';
-      }
-      if (url.match('localhost') !== null) {
-        companyName = 'PROEXO';
-      }
+      const companyName = getCurrentCoopName();
 
       await getAllFarmers(companyName).then((result) => {
         for (let i = 0; i < result.length; i += 1) {

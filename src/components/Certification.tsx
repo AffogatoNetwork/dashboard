@@ -1,28 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { getCurrentCoopName } from '../utils/utils';
 
 const Certification = () => {
-  const [company, setCompany] = useState('');
-  useEffect(() => {
-    const url = window.location.host.toString();
-    if (url.match('commovel') !== null) {
-      setCompany('commovel');
-    }
-    if (url.match('copracnil') !== null) {
-      setCompany('copracnil');
-    }
-    if (url.match('comsa') !== null) {
-      setCompany('comsa');
-    }
-    if (url.match('proexo') !== null) {
-      setCompany('proexo');
-    }
-    if (url.match('cafepsa') !== null) {
-      setCompany('cafepsa');
-    }
-    if (url.match('localhost') !== null) {
-      setCompany('proexo');
-    }
-  }, []);
+  const company = getCurrentCoopName().toLowerCase();
 
   return (
     <div className="px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20">
